@@ -1,10 +1,46 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Phone, MessageCircle, Instagram } from 'lucide-react';
 import { BRAND, SOCIAL } from '../data/mock';
 
 const FloatingButtons = () => {
+  const ref = useRef(null);
+  const [away, setAway] = useState(false);
+
+  // The buttons step aside while they would sit on top of something that must stay usable
+  // (anything marked data-floating-clear: the customizer's words, logo and size buttons, the order button).
+  useEffect(() => {
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      const box = ref.current?.getBoundingClientRect();
+      if (!box) return;
+      const covered = Array.from(document.querySelectorAll('[data-floating-clear]')).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.right > box.left - 8 && r.left < box.right + 8 && r.bottom > box.top - 8 && r.top < box.bottom + 8;
+      });
+      setAway(covered);
+    };
+    const soon = () => { if (!frame) frame = requestAnimationFrame(look); };
+    soon();
+    window.addEventListener('scroll', soon, { passive: true });
+    window.addEventListener('resize', soon);
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(soon); ro.observe(document.body); }
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', soon);
+      window.removeEventListener('resize', soon);
+      if (ro) ro.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="mc-floating fixed bottom-5 right-4 sm:bottom-6 sm:right-5 z-40 flex flex-col gap-2.5">
+    <div
+      ref={ref}
+      data-testid="floating-buttons"
+      inert={away}
+      className={`mc-floating fixed bottom-5 right-4 sm:bottom-6 sm:right-5 z-40 flex flex-col gap-2.5 transition-opacity duration-200 ${away ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+    >
       <a
         href={SOCIAL.instagram}
         target="_blank"

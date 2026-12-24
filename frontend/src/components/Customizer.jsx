@@ -434,6 +434,7 @@ const Customizer = () => {
                     src={logoPreview}
                     alt="Your logo preview"
                     data-testid="preview-logo"
+                    data-floating-clear
                     aria-label="Your logo. Drag to move it."
                     {...dragProps('logo')}
                     className={`absolute z-20 object-contain cursor-grab active:cursor-grabbing select-none touch-none rounded-md ${dragging === 'logo' ? grabbed : 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-pink-400'}`}
@@ -453,6 +454,7 @@ const Customizer = () => {
                 {/* Words on the coconut: drag to move, slider to resize */}
                 <div
                   data-testid="preview-text-block"
+                  data-floating-clear
                   role="group"
                   aria-label="Words on the coconut. Drag to move them."
                   {...dragProps('text')}
@@ -490,7 +492,7 @@ const Customizer = () => {
             </div>
 
             {/* Style + size */}
-            <div data-testid="preview-controls" className="relative z-30 w-full max-w-[420px] mx-auto mt-3 space-y-3">
+            <div data-testid="preview-controls" data-floating-clear className="relative z-30 w-full max-w-[420px] mx-auto mt-3 space-y-3">
               <div role="radiogroup" aria-label="Lettering style" className="grid grid-cols-3 gap-1 p-1 rounded-full bg-white/10">
                 {FONTS.map((f) => {
                   const on = f.id === font.id;
@@ -649,7 +651,7 @@ const Customizer = () => {
                   <p className="text-xs text-gray-500 flex-1">
                     You'll get an order number instantly. We'll call you to confirm production &amp; payment.
                   </p>
-                  <Button type="submit" disabled={submitting} data-testid="order-submit" className="bg-green-600 hover:bg-green-700 text-white rounded-full px-8 py-6 font-semibold shadow-lg">
+                  <Button type="submit" disabled={submitting} data-testid="order-submit" data-floating-clear className="bg-green-600 hover:bg-green-700 text-white rounded-full px-8 py-6 font-semibold shadow-lg">
                     {submitting ? 'Submitting…' : (<><MessageCircle className="w-4 h-4 mr-2" /> Submit Order</>)}
                   </Button>
                 </div>
