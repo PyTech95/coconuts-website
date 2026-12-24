@@ -16,6 +16,7 @@ if (!defined('ABSPATH')) { exit; }
 const MC_CONTENT_OPTION = 'mc_site_content';
 const MC_HISTORY_OPTION = 'mc_site_content_history';
 const MC_HISTORY_MAX    = 30;
+const MC_ORIGINAL_ID    = 'original';
 
 /** Sections of the website that can be edited as a whole (names match the React data file). */
 function mc_section_names() {
@@ -143,16 +144,28 @@ function mc_count_changes($c) {
 function mc_history_list() {
     $history = get_option(MC_HISTORY_OPTION, array());
     $out = array();
+    $has_original = false;
     foreach ((array) $history as $h) {
+        $changes = mc_count_changes($h['content']);
+        if ($changes === 0) { $has_original = true; }
         $out[] = array(
-            'id' => $h['id'], 'time' => $h['time'], 'user' => $h['user'], 'note' => isset($h['note']) ? $h['note'] : '',
-            'changes' => mc_count_changes($h['content']),
+            'id' => $h['id'], 'time' => $h['time'], 'user' => $h['user'],
+            'note' => $changes === 0 ? 'Original website' : (isset($h['note']) ? $h['note'] : ''),
+            'changes' => $changes,
         );
+    }
+    // Only the last 30 saves are kept, but the untouched website can always be brought back.
+    $current = get_option(MC_CONTENT_OPTION, null);
+    if (!$has_original && is_array($current) && mc_count_changes($current) > 0) {
+        $out[] = array('id' => MC_ORIGINAL_ID, 'time' => '', 'user' => '', 'note' => 'Original website', 'changes' => 0);
     }
     return $out;
 }
 
 function mc_restore_history($id) {
+    if ($id === MC_ORIGINAL_ID) {
+        return mc_save_content(mc_empty_content(), 'Before going back to the original website');
+    }
     $history = get_option(MC_HISTORY_OPTION, array());
     foreach ((array) $history as $h) {
         if ($h['id'] === $id) {

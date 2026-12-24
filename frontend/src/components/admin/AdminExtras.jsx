@@ -35,7 +35,7 @@ export const AdminHistory = () => {
 
   return (
     <div data-testid="admin-history-page">
-      <PageTitle title="⏪ Undo / old versions" sub="Every time you press Save, the version before it is kept here (the last 30). Press “Go back” to make the website look like that again." />
+      <PageTitle title="⏪ Undo / old versions" sub="Every time you press Save, the version before it is kept here (the last 30). The original website is always kept too. Press “Go back” to make the website look like that again." />
       {dirty && <p className="mb-4 rounded-xl bg-yellow-50 border border-yellow-200 px-4 py-3 text-sm text-yellow-900">You have changes that are not saved. Going back will throw them away.</p>}
       {rows === null ? <div className="py-16 text-center text-gray-400">Loading…</div> : rows.length === 0 ? (
         <div className="py-16 text-center text-gray-500 bg-white rounded-3xl border-2 border-gray-100">Nothing saved yet. After your first Save, older versions appear here.</div>
@@ -44,8 +44,8 @@ export const AdminHistory = () => {
           {rows.map((h, i) => (
             <div key={h.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div>
-                <div className="font-bold text-gray-900">{fmtDate(h.time)}{i === 0 && <span className="ml-2 text-xs font-semibold text-green-700">(just before the last save)</span>}</div>
-                <div className="text-sm text-gray-500">{h.changes} change{h.changes === 1 ? '' : 's'}{h.user ? ` · saved by ${h.user}` : ''}{h.note ? ` · ${h.note}` : ''}</div>
+                <div className="font-bold text-gray-900">{h.id === 'original' ? '🌱 The original website' : fmtDate(h.time)}{i === 0 && h.id !== 'original' && <span className="ml-2 text-xs font-semibold text-green-700">(just before the last save)</span>}</div>
+                <div className="text-sm text-gray-500">{h.id === 'original' ? 'How the website looked before anything was changed.' : <>{h.changes} change{h.changes === 1 ? '' : 's'}{h.user ? ` · saved by ${h.user}` : ''}{h.note ? ` · ${h.note}` : ''}</>}</div>
               </div>
               {ask === h.id ? (
                 <span className="inline-flex items-center gap-2 text-sm font-semibold">
