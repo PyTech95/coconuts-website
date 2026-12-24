@@ -6,7 +6,7 @@ import { prepareImage } from '../../lib/prepareImage';
 import { isVideo } from '../../data/cms';
 import { toast } from '../../hooks/use-toast';
 
-export const MediaPreview = ({ src, className = '' }) => {
+export const MediaPreview = ({ src, className = '', whole = false }) => {
   if (!src) {
     return (
       <div className={`flex flex-col items-center justify-center gap-1 bg-gray-100 text-gray-400 ${className}`}>
@@ -16,7 +16,7 @@ export const MediaPreview = ({ src, className = '' }) => {
   }
   return isVideo(src)
     ? <video src={src} className={`object-cover bg-black ${className}`} muted autoPlay loop playsInline />
-    : <img src={src} alt="" className={`object-cover bg-gray-100 ${className}`} />;
+    : <img src={src} alt="" className={`${whole ? 'object-contain' : 'object-cover'} bg-gray-100 ${className}`} />;
 };
 
 /** Grid of everything uploaded to the WordPress Media Library. */
@@ -96,7 +96,7 @@ export const MediaPicker = ({ value, onChange, onReset, testid = 'media-picker',
 
   return (
     <div className="space-y-3" data-testid={testid}>
-      <MediaPreview src={value} className={`w-full rounded-xl ${compact ? 'h-32' : 'h-48'}`} />
+      <MediaPreview src={value} whole className={`w-full rounded-xl ${compact ? 'h-32' : 'h-48'}`} />
       <div className={`grid gap-2 ${onReset ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>
         <input ref={ref} type="file" accept={allowVideo ? 'image/*,video/mp4,video/webm,video/quicktime' : 'image/*'} className="hidden" onChange={pick} data-testid={`${testid}-file`} />
         {CONFIG.canUpload !== false && (

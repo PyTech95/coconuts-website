@@ -3,7 +3,7 @@ import axios from 'axios';
 import { Phone, MessageCircle, Send, MapPin, CalendarDays, Hash } from 'lucide-react';
 import { Button } from './ui/button';
 import { useToast } from '../hooks/use-toast';
-import { BRAND, CONTACT, waLink } from '../data/mock';
+import { BRAND, CONTACT, waLink, quoteLink } from '../data/mock';
 
 import { API } from '../lib/api';
 
@@ -69,7 +69,7 @@ const Contact = () => {
 
             <div className="mt-6 space-y-3">
               <a
-                href={waLink(BRAND ? 'Hi Mr. Coconetto! I would like a quote for personalized coconuts.' : '')}
+                href={quoteLink()}
                 target="_blank"
                 rel="noreferrer"
                 data-testid="contact-whatsapp-btn"

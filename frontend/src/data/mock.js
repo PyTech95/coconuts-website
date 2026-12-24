@@ -16,6 +16,53 @@ export const BRAND = {
 export const waLink = (msg) =>
   `https://wa.me/${BRAND.phoneRaw}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
 
+// The message that opens in WhatsApp from every "Get a Quote" / "Request a Quote" button.
+// The customer fills in the details and sends it. (Editable: Sections → Get a Quote message.)
+export const QUOTE = {
+  message: [
+    'Mr Coconetto & Banta Bro',
+    'mein aapka hardik swagat hai! 🌴✨',
+    '',
+    'Aapke event ko royal touch dene ke liye humari team jald aapse connect karegi.',
+    '',
+    '🌟 Top Services:',
+    '',
+    '🥥 Personalized Coconut Branding',
+    '🪵 Peel Hot-Stamping Branding',
+    '🍾 Banta Bro - Live Goli Soda Bar',
+    '🍸 Custom Hip Flasks & Stirrers',
+    '🌴 Luxury Drink Counters',
+    '',
+    '📲 Catalog Dekhein:',
+    '👉 WhatsApp: https://wa.me/c/918700331212',
+    '🌐 Website: https://mrcoconetto.com',
+    '',
+    '📋 Customer Details:',
+    '* Name:',
+    '* Company Name:',
+    '* Event Date & Location:',
+    '',
+    '🥥 Item & Service Requirements:',
+    '* Customized Coconuts (Quantity):',
+    '* Customized Banta Bottles (Quantity):',
+    '* Live Stall Setup (Yes/No):',
+    '* Company Staff Required (Yes/No):',
+    '* Other Items (Stirrers/Flasks/Stamps):',
+    '',
+    'Yeh details milte hi hum aapko official Quotation / Invoice bhej denge.',
+    '',
+    '📞 Direct Call / Urgent Booking:',
+    '+91 8700331212 | +91 8744087208',
+  ].join('\n'),
+};
+
+// WhatsApp link for a quote button. `about` (optional) says what the visitor was looking at,
+// e.g. "Gold Plan" — it is added as the first line so the team knows where the enquiry came from.
+export const quoteLink = (about) => {
+  const message = String(QUOTE.message || '').trim() || "Hi Mr. Coconetto! I'd like a quote for personalized coconuts.";
+  return waLink(about ? `Enquiry for: ${about}\n\n${message}` : message);
+};
+
 // Social profiles — update these to the brand's exact handles.
 export const slugify = (s) =>
   String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -33,7 +80,7 @@ export const PRODUCTS = [
     name: 'Personalized Coconut',
     tagline: 'The signature',
     image:
-      'https://customer-assets-rejwkqb3.emergentagent.net/job_coconuts-ship/artifacts/c7k8zit9_image.png',
+      '/images/brand/personalized-coconut.webp',
     description:
       'Fresh A+ grade tender coconut, precision-engraved with names, hashtags, logos or monograms. The heart of every Mr. Coconetto setup.',
     features: ['Names, hashtag, logo or monogram', 'A+ grade, delivered chilled', 'Min. 100 coconuts'],
@@ -80,16 +127,7 @@ export const NAV_LINKS = [
 ];
 
 export const HERO = {
-  badge: 'Personalized Coconuts · Weddings, Events & Celebrations',
   heading: 'Personalized Coconuts for Weddings, Events & Celebrations',
-  subheading: 'Fresh. Personalized. Unforgettable.',
-  brandLine: 'Mr. Coconetto – Simply Original 🥥',
-  description:
-    'From personalized coconuts for weddings to customized coconuts for corporate events, we turn fresh tender coconuts into a premium welcome experience your guests remember. Carved names, stamped logos and bespoke designs — delivered chilled, pan-India.',
-  primaryCta: 'Get a Quote on WhatsApp',
-  secondaryCta: 'View Our Work',
-  whatsappMsg:
-    "Hi Mr. Coconetto! I'd like a quote for personalized coconuts for my event.",
 };
 
 export const HERO_SLIDES = [
@@ -106,11 +144,16 @@ export const CUSTOMIZER = {
   script: 'Coconut',
   subtitle:
     'Type what you want printed, add your event, and see it come alive on the coconut — then submit your order.',
-  image:
-    'https://customer-assets-rejwkqb3.emergentagent.net/job_coconuts-ship/artifacts/7wrllrc3_image.png',
+  image: '/images/brand/customizer-coconut.webp',
   maxChars: 60,
   engraveNote:
     'Type names, initials or a #hashtag to see it live. Logos & photos are hand-engraved by our team after you order — just mention them on WhatsApp.',
+  // Straw with a paper flag: the customer types a name on it.
+  straw: true,
+  strawImage: '/images/brand/customizer-straw.webp',
+  // Where things sit on the coconut picture, 0 (left / top) to 100 (right / bottom).
+  // Only needs changing when another coconut picture is used.
+  positions: { strawLeft: 50, strawTop: 45.6, strawSize: 100, textLeft: 50, textTop: 65 },
 };
 
 export const MARQUEE_ITEMS = [
@@ -388,7 +431,7 @@ export const ABOUT = {
   mascot:
     '/images/brand/mascot.webp',
   product:
-    'https://customer-assets-rejwkqb3.emergentagent.net/job_coconuts-ship/artifacts/c7k8zit9_image.png',
+    '/images/brand/personalized-coconut.webp',
   story:
     'What started with a simple belief — that a natural fruit could become a premium experience — has grown into a trusted name for customized coconut bars. We combine fresh A+ grade tender coconuts with precision custom engraving and professional service to make every occasion memorable.',
   promise: [

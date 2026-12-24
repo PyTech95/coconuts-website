@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Phone, Mail, MapPin } from 'lucide-react';
 import { Button } from './ui/button';
-import { BRAND, NAV_LINKS, waLink } from '../data/mock';
+import { BRAND, NAV_LINKS, quoteLink } from '../data/mock';
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -58,7 +58,7 @@ const Header = () => {
             </nav>
 
             <div className="flex items-center gap-2">
-              <a href={waLink('Hi Mr. Coconetto! I would like to request a quote for personalized coconuts.')} target="_blank" rel="noreferrer">
+              <a href={quoteLink()} target="_blank" rel="noreferrer" data-testid="header-quote-btn">
                 <Button className="bg-green-600 hover:bg-green-700 text-white rounded-full px-5 shadow-md whitespace-nowrap">Request a Quote</Button>
               </a>
               <button className="xl:hidden p-2 rounded-md text-gray-700" onClick={() => setMobileOpen(!mobileOpen)} aria-label="toggle menu">

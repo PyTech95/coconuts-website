@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Palette, Package, BookOpen } from 'lucide-react';
 import { Button } from './ui/button';
-import { SERVICES, waLink, slugify } from '../data/mock';
+import { SERVICES, quoteLink, slugify } from '../data/mock';
 
 const Services = () => {
   return (
@@ -52,7 +52,7 @@ const Services = () => {
 
                 <div className="mt-5 flex flex-col sm:flex-row gap-2">
                   <a
-                    href={waLink(`Hi Mr. Coconetto! I'd like a quote for: ${s.title}.`)}
+                    href={quoteLink(s.title)}
                     target="_blank"
                     rel="noreferrer"
                     className="block flex-1"

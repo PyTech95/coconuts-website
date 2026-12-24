@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Instagram, Facebook, Youtube, MessageCircle } from 'lucide-react';
-import { BRAND, NAV_LINKS, CITIES, SOCIAL, waLink } from '../data/mock';
+import { BRAND, NAV_LINKS, CITIES, SOCIAL, quoteLink } from '../data/mock';
 
 const Footer = () => {
   return (
@@ -81,7 +81,8 @@ const Footer = () => {
             </div>
 
             <a
-              href={waLink('Hi Mr. Coconetto! I would like a quote for personalized coconuts.')}
+              href={quoteLink()}
+              data-testid="footer-quote-btn"
               target="_blank"
               rel="noreferrer"
               className="mt-5 inline-flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-4 py-3 rounded-full transition-colors"

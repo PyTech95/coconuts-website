@@ -28,7 +28,8 @@ const ConfirmButton = ({ onConfirm, label, title, className = smallBtn, children
 const TextInput = ({ k, value, onChange, testid }) => {
   const long = LONG_FIELDS.test(String(k)) || String(value || '').length > 70;
   if (long) {
-    const rows = Math.min(10, Math.max(3, Math.ceil(String(value || '').length / 60)));
+    const lines = String(value || '').split('\n').length;
+    const rows = Math.min(lines > 6 ? 18 : 10, Math.max(3, Math.ceil(String(value || '').length / 60), lines));
     return <textarea rows={rows} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={input} data-testid={testid} />;
   }
   return <input value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={input} data-testid={testid} />;
@@ -55,7 +56,7 @@ const Field = ({ k, value, def, onChange, ctx, testid }) => {
     );
   }
   if (typeof value === 'number') {
-    return <div>{label}<input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))} className={input} data-testid={testid} /></div>;
+    return <div>{label}<input type="number" step="any" inputMode="decimal" value={value} onChange={(e) => onChange(Number(e.target.value))} className={input} data-testid={testid} /></div>;
   }
   if (Array.isArray(value)) {
     return <ListField k={k} value={value} def={Array.isArray(def) ? def : []} onChange={onChange} ctx={ctx} testid={testid} />;

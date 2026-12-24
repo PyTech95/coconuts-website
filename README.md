@@ -42,6 +42,8 @@ Log in at `yourdomain.com/wp-admin`. You land on **Mr. Coconetto → Start here*
 |---|---|
 | ✏️ **Edit the website** | Opens the site with an editing bar. Tap any **words** to type new ones, tap any **picture/video** to upload a new one, tap a **button** to change its words *and* where it goes. Press the green **Save**. |
 | 🧩 **Change sections** | Every section as a simple form: add / remove / move slides, services, plans, FAQ, testimonials, cities, menu links, products, Instagram pictures… |
+| 📝 **Get a Quote message** *(in Sections)* | The WhatsApp message that opens from every **Get a Quote** / **Request a Quote** button. The customer fills in the details and sends it. |
+| 🥥 **Customize your coconut** *(in Sections)* | Coconut picture, straw picture, straw with name flag on / off. The numbers (where the straw and the words sit) only need changing when you use another coconut picture. |
 | 🖼️ **Change pictures** | Every picture and video of the website on one page, each with *Upload new photo* / *My pictures* / *Original*. |
 | 🎨 **Change colours** | Brand green, pink and light-pink background. |
 | 📝 **Blog** | Normal WordPress posts (*Posts → Add New*). Featured image = picture on the blog card. |
@@ -52,6 +54,15 @@ While editing there is also **Undo** (Ctrl+Z), **Save** (Ctrl+S), and a reminder
 Uploaded files go to the normal WordPress **Media Library**.
 
 The editor is also available at `yourdomain.com/admin` (same WordPress login).
+
+### What customers can do in "Customize Your Coconut"
+
+* Type the words for the coconut and **drag** them where they want; make them **bigger / smaller** with − / + or the slider.
+* Pick a lettering style: **Script**, **Classic** or **Modern**.
+* Type a name for the **flag on the straw** (two lines at most).
+* Upload a logo, drag it and resize it — it is shown the way it will be engraved.
+* The order (WordPress → Orders, the alert email and the WhatsApp message) carries the words, the style,
+  the flag name and where things were placed.
 
 ## 3. Updates from GitHub
 
@@ -79,6 +90,8 @@ easiest to test editing on the WordPress site itself).
 
 ## How it works (for developers)
 
+* Every picture is inside the theme — nothing is loaded from Emergent or any other outside host.
+  The coconut and straw of the customizer are drawn by `frontend/art/render.cjs` (run it only to change the drawing).
 * All default words and pictures are in `frontend/src/data/mock.js`. Editable sections and their
   child-friendly names are listed in `frontend/src/data/cms.js` (`SECTIONS`). To make a new list
   editable, export it from `mock.js`, add it to `SECTIONS` and to `mc_section_names()` in

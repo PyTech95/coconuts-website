@@ -5,7 +5,7 @@ import { Button } from './ui/button';
 import Header from './Header';
 import Footer from './Footer';
 import FloatingButtons from './FloatingButtons';
-import { SERVICES, waLink, slugify } from '../data/mock';
+import { SERVICES, quoteLink, slugify } from '../data/mock';
 
 const ServiceStory = () => {
   const { slug } = useParams();
@@ -69,7 +69,7 @@ const ServiceStory = () => {
               <h2 className="font-display font-bold text-2xl">Ready to plan your {service.tag.toLowerCase()}?</h2>
               <p className="mt-2 text-white/90 text-sm">Tell us your date and theme — we'll craft a quote for you.</p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
-                <a href={waLink(`Hi Mr. Coconetto! I'd like a quote for: ${service.title}.`)} target="_blank" rel="noreferrer">
+                <a href={quoteLink(service.title)} target="_blank" rel="noreferrer">
                   <Button className="bg-white text-green-700 hover:bg-gray-50 rounded-full px-7 font-bold"><MessageCircle className="w-4 h-4 mr-2" /> Get a Quote on WhatsApp</Button>
                 </a>
                 <Link to="/customize"><Button variant="outline" className="rounded-full px-7 border-white text-white hover:bg-white/10 bg-transparent">Customize Your Coconut</Button></Link>

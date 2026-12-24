@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, MessageCircle } from 'lucide-react';
-import { BRAND, waLink } from '../data/mock';
+import { BRAND, quoteLink } from '../data/mock';
 
 const CTA = () => {
   return (
@@ -15,7 +15,7 @@ const CTA = () => {
             <a href={`tel:${BRAND.phone}`} className="inline-flex items-center gap-2 bg-white text-green-700 px-6 py-3 rounded-full font-bold shadow-lg hover:bg-gray-50">
               <Phone className="w-4 h-4" /> Call {BRAND.phone}
             </a>
-            <a href={waLink('Hi Mr. Coconetto! I would like a custom quote for personalized coconuts.')} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-pink-700 hover:bg-pink-800 text-white px-6 py-3 rounded-full font-bold shadow-lg">
+            <a href={quoteLink()} target="_blank" rel="noreferrer" data-testid="cta-quote-btn" className="inline-flex items-center gap-2 bg-pink-700 hover:bg-pink-800 text-white px-6 py-3 rounded-full font-bold shadow-lg">
               <MessageCircle className="w-4 h-4" /> Get a Quote on WhatsApp
             </a>
           </div>

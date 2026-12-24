@@ -20,7 +20,7 @@ const MC_HISTORY_MAX    = 30;
 /** Sections of the website that can be edited as a whole (names match the React data file). */
 function mc_section_names() {
     return array(
-        'BRAND', 'SOCIAL', 'NAV_LINKS', 'HERO', 'HERO_SLIDES', 'MARQUEE_ITEMS', 'HERO_FEATURES',
+        'BRAND', 'QUOTE', 'SOCIAL', 'NAV_LINKS', 'HERO', 'HERO_SLIDES', 'MARQUEE_ITEMS', 'HERO_FEATURES',
         'CUSTOMIZER', 'ABOUT', 'ABOUT_STATS', 'FOUNDER', 'EVENT_TYPES', 'STATS', 'SERVICES', 'PLANS',
         'CITIES', 'OCCASIONS', 'WHY_CHOOSE', 'TESTIMONIALS', 'FAQS', 'CONTACT', 'PRODUCTS', 'INSTAGRAM_FEED', 'CITY_PAGE',
     );

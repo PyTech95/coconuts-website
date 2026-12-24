@@ -29,7 +29,8 @@ add_action('init', function () {
 });
 
 function mc_order_fields() {
-    return array('order_number' => 'Order No', 'print_text' => 'Print on coconut', 'event_name' => 'Event', 'mobile' => 'Mobile', 'logo_url' => 'Logo');
+    return array('order_number' => 'Order No', 'print_text' => 'Print on coconut', 'font_style' => 'Lettering style', 'flag_text' => 'Name on straw flag',
+        'design_notes' => 'Design notes', 'event_name' => 'Event', 'mobile' => 'Mobile', 'logo_url' => 'Logo');
 }
 function mc_enquiry_fields() {
     return array('name' => 'Name', 'whatsapp' => 'WhatsApp', 'eventType' => 'Event', 'eventDate' => 'Event date', 'location' => 'Location', 'quantity' => 'Quantity', 'customization' => 'Notes');
@@ -121,7 +122,7 @@ function mc_handle_logo_upload($file) {
 
 // ---- wp-admin list screens ----
 add_filter('manage_mc_order_posts_columns', function () {
-    return array('cb' => '<input type="checkbox" />', 'mc_logo' => 'Logo', 'title' => 'Order', 'mc_print' => 'Print on coconut', 'mc_event' => 'Event', 'mc_mobile' => 'Mobile', 'date' => 'Received');
+    return array('cb' => '<input type="checkbox" />', 'mc_logo' => 'Logo', 'title' => 'Order', 'mc_print' => 'Print on coconut', 'mc_flag' => 'Straw flag', 'mc_event' => 'Event', 'mc_mobile' => 'Mobile', 'date' => 'Received');
 });
 add_action('manage_mc_order_posts_custom_column', function ($col, $id) {
     $m = function ($k) use ($id) { return get_post_meta($id, 'mc_' . $k, true); };
@@ -129,7 +130,12 @@ add_action('manage_mc_order_posts_custom_column', function ($col, $id) {
         $u = $m('logo_url');
         echo $u ? '<a href="' . esc_url($u) . '" target="_blank"><img src="' . esc_url($u) . '" style="width:48px;height:48px;object-fit:contain;border-radius:8px;background:#f6f7f7" /></a>' : '—';
     }
-    if ($col === 'mc_print') { echo nl2br(esc_html($m('print_text') ?: '—')); }
+    if ($col === 'mc_print') {
+        echo nl2br(esc_html($m('print_text') ?: '—'));
+        $extra = implode(' · ', array_filter(array($m('font_style'), $m('design_notes'))));
+        if ($extra !== '') { echo '<br /><span style="color:#787c82;font-size:12px">' . esc_html($extra) . '</span>'; }
+    }
+    if ($col === 'mc_flag') { echo nl2br(esc_html($m('flag_text') ?: '—')); }
     if ($col === 'mc_event') { echo esc_html($m('event_name')); }
     if ($col === 'mc_mobile') { $p = $m('mobile'); echo '<a href="tel:' . esc_attr($p) . '">' . esc_html($p) . '</a>'; }
 }, 10, 2);

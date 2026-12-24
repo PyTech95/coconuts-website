@@ -12,6 +12,10 @@ CHANGE THE WEBSITE
   then press the green Save button.
 - "🧩 Change sections": add / remove / move slides, services, plans, FAQ, cities …
 - "🖼️ Change pictures": every picture and video in one place.
+- "📝 Get a Quote message" (inside Change sections): the WhatsApp message that opens from every
+  "Get a Quote" / "Request a Quote" button.
+- "🥥 Customize your coconut" (inside Change sections): the coconut picture and the straw with the name flag.
+  Customers can drag and resize their words, pick Script / Classic / Modern lettering and put a name on the flag.
 - "⏪ Undo / old versions": go back to any of the last 30 saves (or the original website).
 - Blog = normal WordPress Posts. Orders and Enquiries are under the Mr. Coconetto menu.
 - Email alerts for orders / enquiries: set the addresses on "Start here"

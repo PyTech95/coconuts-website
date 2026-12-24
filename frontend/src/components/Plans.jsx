@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check, Package, Sparkles } from 'lucide-react';
 import { Button } from './ui/button';
-import { PLANS, BRAND, waLink } from '../data/mock';
+import { PLANS, BRAND, quoteLink } from '../data/mock';
 
 const THEME = {
   'Gold Plan': {
@@ -94,7 +94,7 @@ const Plans = () => {
                 </div>
 
                 <a
-                  href={waLink(`Hi Mr. Coconetto! I'm interested in the *${p.name}* (${p.subtitle}). Please share a quote.`)}
+                  href={quoteLink(`${p.name} (${p.subtitle})`)}
                   target="_blank"
                   rel="noreferrer"
                   data-testid={`plan-cta-${p.name.toLowerCase().split(' ')[0]}`}

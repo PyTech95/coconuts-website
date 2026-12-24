@@ -9,12 +9,13 @@ export const ALL_PAGES = '*';
 export const SECTIONS = [
   { name: 'BRAND', emoji: '🏷️', title: 'Business name, logo & phone', help: 'Name, logo, phone / WhatsApp number and email used all over the website.', pages: [ALL_PAGES] },
   { name: 'NAV_LINKS', emoji: '🧭', title: 'Top menu', help: 'The links in the menu at the top of every page.', pages: [ALL_PAGES] },
+  { name: 'QUOTE', emoji: '📝', title: 'Get a Quote message (WhatsApp)', help: 'The message that opens in WhatsApp when someone taps a "Get a Quote" or "Request a Quote" button. The customer fills in the details and sends it.', pages: [ALL_PAGES] },
   { name: 'SOCIAL', emoji: '📱', title: 'Instagram, Facebook & YouTube links', help: 'Where the social media buttons go.', pages: [ALL_PAGES] },
   { name: 'HERO_SLIDES', emoji: '🎞️', title: 'Big sliding pictures', help: 'The big pictures and videos at the top of the home page. Add, remove or reorder slides.', pages: ['/'] },
   { name: 'MARQUEE_ITEMS', emoji: '🏃', title: 'Moving words strip', help: 'The words that slide along the coloured strip under the menu.', pages: ['/'] },
   { name: 'HERO_FEATURES', emoji: '✅', title: 'Small points under the slider', help: 'The four short points under the big pictures.', pages: ['/'] },
-  { name: 'HERO', emoji: '⭐', title: 'Home page heading & WhatsApp message', help: 'Main heading, button words and the message that opens in WhatsApp.', pages: ['/'] },
-  { name: 'CUSTOMIZER', emoji: '🥥', title: 'Customize your coconut', help: 'Heading, words and the coconut picture of the customize section.', pages: ['/', '/customize'] },
+  { name: 'HERO', emoji: '⭐', title: 'Home page main heading', help: 'The main heading of the home page (the one Google reads).', pages: ['/'] },
+  { name: 'CUSTOMIZER', emoji: '🥥', title: 'Customize your coconut', help: 'Heading, words, the coconut picture and the straw with the name flag. The numbers only need changing if you use another coconut picture.', pages: ['/', '/customize'] },
   { name: 'ABOUT', emoji: '👋', title: 'About us', help: 'Story, promise points and pictures of the About Us section.', pages: ['/'] },
   { name: 'ABOUT_STATS', emoji: '🔢', title: 'About us numbers', help: 'The small number boxes in About Us.', pages: ['/'] },
   { name: 'FOUNDER', emoji: '🧑‍💼', title: 'Founder', help: 'Founder name, photo and short story.', pages: ['/'] },
@@ -64,7 +65,9 @@ export const applyData = (data = {}) => {
     const saved = data && data[name];
     let next = def;
     if (saved !== undefined && sameKind(def, saved)) {
-      next = Array.isArray(def) ? saved : { ...def, ...saved };
+      // Lists are used as saved. For the rest, saved values go on top of the defaults; fields the
+      // website no longer has are left out, and new fields keep their default.
+      next = Array.isArray(def) ? saved : { ...def, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in def)) };
     }
     replaceInPlace(M[name], next);
   });
@@ -79,7 +82,7 @@ export const applyData = (data = {}) => {
 
 export const MEDIA_RE = /\.(jpe?g|png|webp|gif|svg|avif|mp4|webm|mov)(\?|#|$)/i;
 export const VIDEO_RE = /\.(mp4|webm|mov)(\?|#|$)/i;
-const MEDIA_KEYS = /^(image|images|img|photo|photos|picture|logo|video|videos|mascot|product|poster|avatar|cover|thumbnail|gallery|heroVideo|heroImage|src|background)$/i;
+const MEDIA_KEYS = /^(image|images|img|photo|photos|picture|logo|video|videos|mascot|product|poster|avatar|cover|thumbnail|gallery|heroVideo|heroImage|strawImage|src|background)$/i;
 
 export const isMediaField = (key, value) =>
   MEDIA_KEYS.test(String(key || '')) || (typeof value === 'string' && (MEDIA_RE.test(value) || value.startsWith('/images/') || value.startsWith('/videos/')));
@@ -164,6 +167,10 @@ const LABELS = {
   bio: 'Short story', story: 'Story', intro: 'Intro', script: 'Handwriting words', titleLine1: 'Heading line 1',
   titleLine2: 'Heading line 2', badges: 'Badges', eventTypes: 'Event choices', instagram: 'Instagram link',
   facebook: 'Facebook link', youtube: 'YouTube link', maxChars: 'Most letters allowed', engraveNote: 'Tip under heading',
+  message: 'Message', straw: 'Show the straw with the name flag', strawImage: 'Straw picture',
+  positions: 'Where things sit on the coconut picture (0 = left / top, 100 = right / bottom)',
+  strawLeft: 'Straw: left ← → right', strawTop: 'Straw: where it goes into the coconut (top ↑ ↓ bottom)', strawSize: 'Straw size (100 = normal)',
+  textLeft: 'Words: left ← → right', textTop: 'Words: top ↑ ↓ bottom',
 };
 
 export const fieldLabel = (key) => {
@@ -175,7 +182,7 @@ export const fieldLabel = (key) => {
 // Fields worked out automatically — not shown in the editor.
 export const HIDDEN_FIELDS = new Set(['phoneRaw', 'slug', 'id']);
 
-export const LONG_FIELDS = /^(text|description|a|answer|bio|story|intro|subtitle|subheading|note|footer|whatsappMsg|engraveNote|quote)$/;
+export const LONG_FIELDS = /^(text|description|a|answer|bio|story|intro|subtitle|subheading|note|footer|whatsappMsg|engraveNote|quote|message)$/;
 
 export const itemTitle = (item, i) => {
   if (typeof item === 'string') return item;

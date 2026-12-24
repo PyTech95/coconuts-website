@@ -7,7 +7,7 @@ import { ArrowLeft, CalendarDays, Clock, MessageCircle } from 'lucide-react';
 import Header from './Header';
 import Footer from './Footer';
 import FloatingButtons from './FloatingButtons';
-import { waLink } from '../data/mock';
+import { quoteLink } from '../data/mock';
 
 const formatDate = (d) =>
   new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -68,7 +68,7 @@ const BlogPost = () => {
           <div className="mt-10 rounded-2xl bg-gradient-to-r from-green-600 to-pink-600 text-white p-6 md:p-8 text-center">
             <h3 className="font-display font-bold text-xl md:text-2xl">Planning an event? Get a personalized coconut quote.</h3>
             <a
-              href={waLink(`Hi Mr. Coconetto! I read "${post.title}" and would like a quote.`)}
+              href={quoteLink()}
               target="_blank"
               rel="noreferrer"
               data-testid="blogpost-cta"

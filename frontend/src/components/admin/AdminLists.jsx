@@ -61,9 +61,11 @@ export const AdminOrders = () => {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2"><div className="font-display font-bold text-pink-600">{o.order_number}</div><DeleteBtn onYes={() => adminApi.del(`/admin/orders/${o.id}`).then(load)} /></div>
                   <div className="text-sm font-semibold text-gray-900 whitespace-pre-line break-all leading-tight">{o.print_text || '—'}</div>
+                  {(o.font_style || o.design_notes) && <div className="mt-1 text-xs text-gray-500 break-words">{[o.font_style, o.design_notes].filter(Boolean).join(' · ')}</div>}
                 </div>
               </div>
               <div className="mt-3 space-y-1 text-sm text-gray-600">
+                {o.flag_text && <div className="whitespace-pre-line break-words" data-testid="admin-order-flag"><span className="text-xs font-semibold text-pink-600">Straw flag:</span> {o.flag_text}</div>}
                 <div className="break-words">{o.event_name}</div>
                 <a href={`tel:${o.mobile}`} className="flex items-center gap-2 hover:text-green-700"><Phone className="w-4 h-4 text-gray-400" /> {o.mobile}</a>
                 <div className="text-xs text-gray-400">{fmtDate(o.created_at)}</div>

@@ -90,3 +90,6 @@ credentials.json
 # Theme build output
 /dist
 frontend/build
+
+# drawing scratch files
+frontend/art/.tmp/

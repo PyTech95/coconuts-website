@@ -5,7 +5,7 @@ import { Button } from './ui/button';
 import Header from './Header';
 import Footer from './Footer';
 import FloatingButtons from './FloatingButtons';
-import { CITIES, BRAND, waLink, slugify, CITY_PAGE } from '../data/mock';
+import { CITIES, BRAND, quoteLink, slugify, CITY_PAGE } from '../data/mock';
 
 const OCCASIONS = ['Weddings & Engagements', 'Haldi & Mehndi', 'Sangeet Nights', 'Birthday Parties', 'Corporate Events', 'Brand Promotions', 'Baraat Swagat'];
 const OFFERINGS = [
@@ -49,7 +49,7 @@ const CityDetail = () => {
               corporate events and every celebration.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <a href={waLink(`Hi Mr. Coconetto! I'd like personalized coconuts in ${name}.`)} target="_blank" rel="noreferrer" data-testid="city-quote-btn">
+              <a href={quoteLink(`Personalized coconuts in ${name}`)} target="_blank" rel="noreferrer" data-testid="city-quote-btn">
                 <Button className="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white rounded-full px-7 py-6 text-base font-semibold shadow-xl">
                   <MessageCircle className="w-5 h-5 mr-2" /> Get a Quote for {name}
                 </Button>
@@ -123,7 +123,7 @@ const CityDetail = () => {
               <h2 className="font-display font-bold text-2xl sm:text-3xl">Planning an event in {name}?</h2>
               <p className="mt-2 text-white/90 text-sm sm:text-base">Share your date &amp; theme — we'll send a custom quote within minutes.</p>
               <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-                <a href={waLink(`Hi Mr. Coconetto! I'd like a quote for an event in ${name}.`)} target="_blank" rel="noreferrer">
+                <a href={quoteLink(`An event in ${name}`)} target="_blank" rel="noreferrer">
                   <Button className="w-full sm:w-auto bg-white text-green-700 hover:bg-gray-50 rounded-full px-8 py-6 font-bold text-base"><MessageCircle className="w-5 h-5 mr-2" /> WhatsApp Us</Button>
                 </a>
                 <Link to="/customize">

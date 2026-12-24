@@ -120,7 +120,13 @@ add_action('rest_api_init', function () {
         array('methods' => 'POST', 'permission_callback' => $public, 'callback' => function ($req) {
             if (mc_rate_limited('order')) { return new WP_Error('mc_slow_down', 'Too many orders from this device. Please wait a few minutes.', array('status' => 429)); }
             $b = mc_body($req);
-            $print = mc_clean_string(isset($b['print_text']) ? $b['print_text'] : '', 60);
+            $print = mc_clean_string(isset($b['print_text']) ? $b['print_text'] : '', 200);
+            // Lettering style, the name on the straw flag (up to 2 lines) and where the customer placed things.
+            $style = sanitize_text_field(isset($b['font_style']) ? $b['font_style'] : '');
+            if (!in_array($style, array('Script', 'Classic', 'Modern'), true)) { $style = ''; }
+            $flag_lines = array_filter(array_map('trim', explode("\n", str_replace("\r", '', mc_clean_string(isset($b['flag_text']) ? $b['flag_text'] : '', 80)))), 'strlen');
+            $flag = implode("\n", array_slice($flag_lines, 0, 2));
+            $notes = mc_clean_string(sanitize_text_field(isset($b['design_notes']) ? $b['design_notes'] : ''), 160);
             $event = sanitize_text_field(isset($b['event_name']) ? $b['event_name'] : '');
             $mobile = sanitize_text_field(isset($b['mobile']) ? $b['mobile'] : '');
             $logo = isset($b['logo_url']) ? esc_url_raw($b['logo_url']) : '';
@@ -128,13 +134,19 @@ add_action('rest_api_init', function () {
             if ($logo && strpos($logo, $uploads['baseurl'] . '/mc-logos/') !== 0) { $logo = ''; }
             if ($event === '' || strlen($event) > 120) { return new WP_Error('mc_bad', 'Please enter your event name.', array('status' => 422)); }
             if (strlen($mobile) < 5 || strlen($mobile) > 20) { return new WP_Error('mc_bad', 'Please enter a valid mobile number.', array('status' => 422)); }
-            if (trim($print) === '' && $logo === '') { return new WP_Error('mc_bad', 'Please add print text or a logo for your coconut.', array('status' => 400)); }
+            if (trim($print) === '' && $logo === '' && $flag === '') { return new WP_Error('mc_bad', 'Please add print text, a flag name or a logo for your coconut.', array('status' => 400)); }
             $number = 'MC-' . strtoupper(substr(str_replace('-', '', wp_generate_uuid4()), 0, 6));
             $values = array('order_number' => $number, 'print_text' => $print, 'event_name' => $event, 'mobile' => $mobile,
-                'logo_url' => $logo, 'logo_path' => sanitize_text_field(isset($b['logo_path']) ? $b['logo_path'] : ''));
+                'logo_url' => $logo, 'logo_path' => sanitize_text_field(isset($b['logo_path']) ? $b['logo_path'] : ''),
+                'font_style' => $style, 'flag_text' => $flag, 'design_notes' => $notes);
             $id = mc_inbox_create('mc_order', $number . ' — ' . $event, $values);
             if (is_wp_error($id)) { return $id; }
-            $rows = array('Order No' => esc_html($number), 'Print text' => esc_html(str_replace("\n", ' / ', $print)), 'Event' => esc_html($event), 'Mobile' => esc_html($mobile));
+            $rows = array('Order No' => esc_html($number), 'Print text' => esc_html(trim($print) === '' ? '—' : str_replace("\n", ' / ', $print)));
+            if ($style) { $rows['Lettering style'] = esc_html($style); }
+            if ($flag !== '') { $rows['Name on straw flag'] = esc_html(str_replace("\n", ' / ', $flag)); }
+            if ($notes !== '') { $rows['Design'] = esc_html($notes); }
+            $rows['Event'] = esc_html($event);
+            $rows['Mobile'] = esc_html($mobile);
             if ($logo) { $rows['Logo'] = '<a href="' . esc_url($logo) . '">View logo</a>'; }
             mc_send_alert('New Order ' . $number, $rows);
             $post = get_post($id);
