@@ -3,7 +3,7 @@ import axios from 'axios';
 import { API, CONFIG, adminApi, canEdit, EDIT_KEY } from '../lib/api';
 import { applyTheme, setOverrides, startOverrides } from '../lib/overrides';
 import {
-  DEFAULTS, applyData, eachString, getAt, getSection, replaceString, sectionsContaining, setAt,
+  DEFAULTS, applyData, eachString, getAt, getSection, replaceString, resolveSection, sectionsContaining, setAt,
 } from '../data/cms';
 
 const Ctx = createContext(null);
@@ -119,7 +119,7 @@ export const SiteContentProvider = ({ children }) => {
     if (value != null) {
       [k, prev].filter(Boolean).forEach((from) => {
         sectionsContaining(from).forEach(({ name }) => {
-          const base = c.data[name] !== undefined ? c.data[name] : getSection(name);
+          const base = c.data[name] !== undefined ? resolveSection(name, c.data[name]) : getSection(name);
           const next = replaceString(base, from, value);
           if (next) c.data[name] = next;
         });
@@ -147,7 +147,7 @@ export const SiteContentProvider = ({ children }) => {
     else c.images[key] = value;
     if (value) {
       sectionsContaining(key).forEach(({ name }) => {
-        const base = c.data[name] !== undefined ? c.data[name] : getSection(name);
+        const base = c.data[name] !== undefined ? resolveSection(name, c.data[name]) : getSection(name);
         const next = replaceString(base, key, value);
         if (next) c.data[name] = next;
       });

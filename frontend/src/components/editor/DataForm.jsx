@@ -3,7 +3,7 @@ import { ArrowUp, ArrowDown, Trash2, Plus, ChevronDown, Undo2 } from 'lucide-rea
 import { MediaPicker } from './MediaPicker';
 import { useSiteContent } from '../../context/SiteContent';
 import {
-  DEFAULTS, HIDDEN_FIELDS, LONG_FIELDS, eachString, fieldLabel, getSection, isMediaField, itemTitle, sectionByName, slugify,
+  DEFAULTS, HIDDEN_FIELDS, LONG_FIELDS, blankLike, eachString, fieldLabel, getSection, isMediaField, itemTitle, sectionByName, slugify,
 } from '../../data/cms';
 
 const clone = (v) => JSON.parse(JSON.stringify(v ?? null));
@@ -97,8 +97,14 @@ const ObjectFields = ({ value, def, onChange, ctx, testid }) => (
 const newItemLike = (items, def) => {
   const base = items.length ? items[items.length - 1] : def[0];
   if (typeof base === 'string' || base === undefined) return '';
+  // An empty list starts with an empty item; otherwise the new one is a copy of the last, ready to change.
+  if (!items.length) {
+    const blank = blankLike(base);
+    if (typeof blank.slug === 'string') blank.slug = `item-${Date.now().toString(36)}`;
+    return blank;
+  }
   const copy = clone(base);
-  const key = ['title', 'name', 'q', 'label', 'tag'].find((k) => typeof copy[k] === 'string');
+  const key = ['title', 'name', 'q', 'label', 'tag', 'when'].find((k) => typeof copy[k] === 'string' && copy[k].trim());
   if (key) copy[key] = `${copy[key]} (new)`;
   if (typeof copy.slug === 'string') copy.slug = `${slugify(copy[key] || 'item')}-${Date.now().toString(36)}`;
   if (typeof copy.highlight === 'boolean') copy.highlight = false;

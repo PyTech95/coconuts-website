@@ -6,11 +6,14 @@ import { SectionEditor } from '../editor/DataForm';
 import { useSiteContent } from '../../context/SiteContent';
 import { PageTitle } from './AdminLayout';
 
+// Each section is listed once, under the first heading it fits.
 const GROUPS = [
   ['On every page', (s) => s.pages.includes(ALL_PAGES)],
-  ['Home page', (s) => !s.pages.includes(ALL_PAGES) && s.pages.includes('/')],
-  ['Other pages', (s) => !s.pages.includes(ALL_PAGES) && !s.pages.includes('/')],
+  ['Home page', (s) => s.pages[0] === '/'],
+  ['Banta Bro page', (s) => s.pages[0] === '/banta-bro'],
+  ['Other pages', () => true],
 ];
+const groupOf = (s) => GROUPS.findIndex(([, test]) => test(s));
 
 const AdminSections = () => {
   const [params, setParams] = useSearchParams();
@@ -37,8 +40,8 @@ const AdminSections = () => {
   return (
     <div data-testid="admin-sections-page">
       <PageTitle title="🧩 Sections" sub="Choose a part of the website. You can change the words and pictures, and add, remove or move items." />
-      {GROUPS.map(([label, test]) => {
-        const list = SECTIONS.filter(test);
+      {GROUPS.map(([label], g) => {
+        const list = SECTIONS.filter((s) => groupOf(s) === g);
         if (!list.length) return null;
         return (
           <div key={label} className="mb-6">

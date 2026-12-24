@@ -30,7 +30,12 @@ export const SECTIONS = [
   { name: 'FAQS', emoji: '❓', title: 'Questions & answers', help: 'Frequently asked questions.', pages: ['/'] },
   { name: 'CONTACT', emoji: '📞', title: 'Contact form', help: 'Heading of the contact form and the event choices in it.', pages: ['/'] },
   { name: 'INSTAGRAM_FEED', emoji: '📸', title: 'Instagram pictures', help: 'The six pictures in the Instagram strip above the footer.', pages: ['/'] },
-  { name: 'PRODUCTS', emoji: '🛍️', title: 'Products', help: 'Products shown on the Products page.', pages: ['/products'] },
+  { name: 'PRODUCTS', emoji: '🛍️', title: 'Products', help: 'Every product. Each one is shown on the Products page and also has its own page with its price, more about it, highlight boxes and more pictures.', pages: ['/products'] },
+  { name: 'BANTA', emoji: '🍾', title: 'Banta Bro page', help: 'The top of the Banta Bro page: picture, words, numbers, payment terms, the event choices in the quote form — and the switch for the Banta Bro banner on the home page.', pages: ['/banta-bro', '/'] },
+  { name: 'BANTA_FLAVORS', emoji: '🍋', title: 'Banta Bro flavors', help: 'The flavor cards on the Banta Bro page. Add, remove or reorder flavors.', pages: ['/banta-bro'] },
+  { name: 'BANTA_PACKAGES', emoji: '💰', title: 'Banta Bro prices & packages', help: 'The price cards on the Banta Bro page: prices, points and button words. A package can have one price or several.', pages: ['/banta-bro'] },
+  { name: 'BANTA_ADDONS', emoji: '🎁', title: 'Banta Bro add-ons', help: 'The add-on cards on the Banta Bro page. A card with a link opens that page when it is tapped.', pages: ['/banta-bro'] },
+  { name: 'BANTA_HIGHLIGHTS', emoji: '✨', title: 'Banta Bro highlights', help: 'The four short points near the bottom of the Banta Bro page.', pages: ['/banta-bro'] },
   { name: 'CITY_PAGE', emoji: '🗺️', title: 'City page pictures', help: 'Big picture and gallery shown on every city page.', pages: ['/cities/'] },
 ].filter((s) => s.name in M);
 
@@ -58,18 +63,50 @@ const replaceInPlace = (target, value) => {
 
 const digits = (s) => String(s || '').replace(/\D/g, '');
 
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** An empty value of the same kind: '' for words, [] for lists, the same icon, the same fields for groups. */
+export const blankLike = (v, key) => {
+  if (key === 'icon') return v;
+  if (typeof v === 'string') return '';
+  if (typeof v === 'number') return 0;
+  if (typeof v === 'boolean') return false;
+  if (Array.isArray(v)) return [];
+  if (isObj(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blankLike(x, k)]));
+  return v;
+};
+
+// A list saved by an older version of the website can lack fields that were added later (for example
+// a product saved before products had a price). Such items get the new fields: from the built-in item
+// with the same hidden id (slug) when there is one, otherwise empty. Fields that were saved are never touched.
+// Only for lists whose built-in items all have the same fields.
+const fillItems = (def, saved) => {
+  const model = def.find(isObj);
+  if (!model || !def.every(isObj)) return saved;
+  const keys = Object.keys(model);
+  if (!def.every((d) => Object.keys(d).length === keys.length && keys.every((k) => k in d))) return saved;
+  return saved.map((item) => {
+    if (!isObj(item) || keys.every((k) => k in item)) return item;
+    const twin = typeof item.slug === 'string' ? def.find((d) => d.slug === item.slug) : null;
+    const out = { ...item };
+    keys.forEach((k) => { if (!(k in out)) out[k] = clone(twin ? twin[k] : blankLike(model[k], k)); });
+    return out;
+  });
+};
+
+/** What the website shows for a section when `saved` is what WordPress stores for it. */
+export const resolveSection = (name, saved) => {
+  const def = DEFAULTS[name];
+  if (saved === undefined || !sameKind(def, saved)) return def;
+  // Lists are used as saved (their items get any field added later). For the rest, saved values go on
+  // top of the defaults; fields the website no longer has are left out, and new fields keep their default.
+  return Array.isArray(def) ? fillItems(def, saved) : { ...def, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in def)) };
+};
+
 /** Applies saved section data to the live website data (mutates the exported objects). */
 export const applyData = (data = {}) => {
   SECTIONS.forEach(({ name }) => {
-    const def = DEFAULTS[name];
-    const saved = data && data[name];
-    let next = def;
-    if (saved !== undefined && sameKind(def, saved)) {
-      // Lists are used as saved. For the rest, saved values go on top of the defaults; fields the
-      // website no longer has are left out, and new fields keep their default.
-      next = Array.isArray(def) ? saved : { ...def, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in def)) };
-    }
-    replaceInPlace(M[name], next);
+    replaceInPlace(M[name], resolveSection(name, data ? data[name] : undefined));
   });
   // The WhatsApp link number always follows the phone number.
   if (M.BRAND) {
@@ -171,6 +208,10 @@ const LABELS = {
   positions: 'Where things sit on the coconut picture (0 = left / top, 100 = right / bottom)',
   strawLeft: 'Straw: left ← → right', strawTop: 'Straw: where it goes into the coconut (top ↑ ↓ bottom)', strawSize: 'Straw size (100 = normal)',
   textLeft: 'Words: left ← → right', textTop: 'Words: top ↑ ↓ bottom',
+  price: 'Price', prices: 'Prices', unit: 'For what (for example: / pc)', when: 'When it applies (for example: Within 80 km) — leave empty if there is only one price', details: 'More about it (shown on its own page)',
+  gallery: 'More pictures', highlights: 'Highlight boxes (shown on its own page)', button: 'Button words', popular: 'Show the "Most Popular" badge',
+  showOnHome: 'Show the Banta Bro banner on the home page', cardPoints: 'Points next to the picture', stats: 'Numbers',
+  paymentTerms: 'Payment terms', about: 'About line', phones: 'Phone numbers', address: 'Address',
 };
 
 export const fieldLabel = (key) => {
@@ -182,12 +223,12 @@ export const fieldLabel = (key) => {
 // Fields worked out automatically — not shown in the editor.
 export const HIDDEN_FIELDS = new Set(['phoneRaw', 'slug', 'id']);
 
-export const LONG_FIELDS = /^(text|description|a|answer|bio|story|intro|subtitle|subheading|note|footer|whatsappMsg|engraveNote|quote|message)$/;
+export const LONG_FIELDS = /^(text|description|a|answer|bio|story|intro|subtitle|subheading|note|footer|whatsappMsg|engraveNote|quote|message|details|about)$/;
 
 export const itemTitle = (item, i) => {
   if (typeof item === 'string') return item;
   if (!item || typeof item !== 'object') return `Item ${i + 1}`;
-  return item.title || item.name || item.q || item.label || item.tag || item.text || item.value || `Item ${i + 1}`;
+  return item.title || item.name || item.q || item.label || item.tag || item.text || item.value || item.when || item.price || `Item ${i + 1}`;
 };
 
 export const slugify = (s) => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');

@@ -84,37 +84,172 @@ export const PRODUCTS = [
     description:
       'Fresh A+ grade tender coconut, precision-engraved with names, hashtags, logos or monograms. The heart of every Mr. Coconetto setup.',
     features: ['Names, hashtag, logo or monogram', 'A+ grade, delivered chilled', 'Min. 100 coconuts'],
+    // Shown on the product's own page (/products/personalized-coconut):
+    price: '',
+    details:
+      'Every coconut is hand-picked for freshness and water content, chilled, and then engraved with your names, hashtag, logo or monogram. Served with a straw and a name flag, it is the welcome drink guests photograph first.',
+    highlights: [
+      { title: 'Engraved for your event', text: 'Names, initials, a wedding hashtag, a brand logo or a monogram — in Script, Classic or Modern lettering.' },
+      { title: 'Fresh and chilled', text: 'A+ grade tender coconuts, delivered chilled and ready to serve.' },
+      { title: 'See it before you order', text: 'Try your design on the live preview, then send the order in one tap.' },
+    ],
+    gallery: [],
   },
   {
     slug: 'coconut-stirrer',
     icon: 'Utensils',
     name: 'Coconut Stirrer',
     tagline: 'Sip in style',
-    image: null,
+    image: '/images/brand/product-stirrers.webp',
     description:
       'Elegant custom stirrers that pair with every personalized coconut — a premium finishing touch for your welcome drink.',
     features: ['Branded / themed stirrers', 'Food-safe & reusable options', 'Custom colours available'],
+    price: '₹15 / pc',
+    details:
+      'Laser-cut stirrers carrying your monogram, hashtag or logo, crafted in mirror gold acrylic or eco-friendly wood. One in every coconut and every glass at the bar — and guests like to take them home.',
+    highlights: [
+      { title: 'Mirror gold acrylic', text: 'A glossy, luxe finish that catches the light in every photo.' },
+      { title: 'Eco-friendly wood', text: 'A warm, natural look for haldi, mehndi and outdoor celebrations.' },
+      { title: 'Cut to your artwork', text: 'Monogram, couple names, hashtag or brand logo — laser-cut to your design.' },
+    ],
+    gallery: [],
   },
   {
     slug: 'hip-flask',
     icon: 'FlaskConical',
     name: 'Hip Flask',
     tagline: 'Keepsake gifting',
-    image: null,
+    image: '/images/brand/product-hip-flask.webp',
     description:
       'Personalized hip flasks — a stylish gift or wedding favour, engraved with names, dates or your monogram.',
     features: ['Custom engraving', 'Great as return gifts', 'Premium packaging'],
+    price: '₹200–₹350 / pc',
+    details:
+      'Premium matte and metallic hip flasks, custom engraved for groomsmen, VVIP hampers and corporate gifting. A keepsake that stays in use long after the celebration.',
+    highlights: [
+      { title: 'Custom engraving', text: 'Names, dates, a monogram or your logo, engraved to last.' },
+      { title: 'Matte or metallic', text: 'Pick the finish that suits your theme or your brand.' },
+      { title: 'Made for gifting', text: 'For groomsmen, VVIP hampers, return gifts and corporate gifting.' },
+    ],
+    gallery: [],
   },
   {
     slug: 'stamp',
     icon: 'Stamp',
     name: 'Custom Stamp',
     tagline: 'Your mark, everywhere',
-    image: null,
+    image: '/images/brand/product-stamp.webp',
     description:
       'Bespoke stamps for your monogram, logo or wedding hashtag — used to brand coconuts, tags and favours consistently.',
     features: ['Monogram / logo / hashtag', 'Crisp, repeatable branding', 'Made to your artwork'],
+    price: '',
+    details:
+      'A stamp made from your own artwork — monogram, logo or wedding hashtag — so every coconut, tag and favour carries the same mark.',
+    highlights: [
+      { title: 'From your artwork', text: 'Send us your monogram, logo or hashtag and we make the stamp to match.' },
+      { title: 'The same mark everywhere', text: 'Use it on coconuts, tags, favours and packaging for one consistent look.' },
+      { title: 'Crisp every time', text: 'A clean, repeatable impression — the hundredth looks like the first.' },
+    ],
+    gallery: [],
   },
+];
+
+// Each product has its own page at /products/<name-in-small-letters>.
+export const productSlug = (p) => slugify((p && p.name) || '') || (p && p.slug) || '';
+export const findProduct = (slug) => PRODUCTS.find((p) => productSlug(p) === slug) || PRODUCTS.find((p) => p.slug === slug);
+// Bundled drawings, used when a product has no picture of its own yet.
+export const PRODUCT_ART = {
+  'personalized-coconut': '/images/brand/personalized-coconut.webp',
+  'coconut-stirrer': '/images/brand/product-stirrers.webp',
+  'hip-flask': '/images/brand/product-hip-flask.webp',
+  stamp: '/images/brand/product-stamp.webp',
+};
+export const productImage = (p) => (p && (p.image || PRODUCT_ART[p.slug])) || '';
+
+// ---------------------------------------------------------------------------
+// Banta Bro — the goli soda live bar (its own page: /banta-bro).
+// Words and prices as supplied by the client.
+// ---------------------------------------------------------------------------
+export const BANTA = {
+  showOnHome: true,
+  image: '/images/brand/banta-bro-bottles.webp',
+  badge: 'Pan-India Luxury Event Beverage • 28+ Cities',
+  intro:
+    'Elevate your destination weddings, sangeet nights, pool parties, and corporate galas with customized glass bottles, iconic nostalgic fizz, and a bespoke live bar setup crafted by Mr Coconetto.',
+  cardPoints: [
+    'Personalized Wedding & Brand Label Printing',
+    'Chilled Live Bar Setup with Uniformed Staff',
+    'Dispatch to Amritsar, Goa, Jaipur, Delhi NCR & more',
+  ],
+  stats: [
+    { value: '28+', label: 'Cities Served' },
+    { value: '6', label: 'Signature Flavors' },
+    { value: '₹60', label: 'Custom Bottle / pc' },
+  ],
+  paymentTerms: '50% advance to confirm booking | 50% balance on dispatch.',
+  eventTypes: ['Destination Wedding', 'Wedding / Reception', 'Sangeet / Mehndi / Haldi', 'Pool Party', 'Corporate Event', 'Birthday / Private Party', 'Other'],
+  about:
+    "India's premier luxury retro Goli Soda live bar & customized event beverage experience, proudly serving grand celebrations across 28+ cities.",
+  address: 'Sharma Colony, Budh Vihar Phase 2, Rohini, Delhi',
+  phones: '+91 8700331212 / +91 8744087208',
+};
+
+export const BANTA_FLAVORS = [
+  { icon: 'Citrus', tag: 'Best Seller', name: 'Lemon', text: 'Classic tangy fizz with zesty fresh lime notes — the timeless Indian refresher everyone loves.' },
+  { icon: 'Sun', tag: 'Vibrant Pop', name: 'Fenta', text: 'Zesty orange sparkle bursting with juicy citrus sweetness and playful fizzy energy.' },
+  { icon: 'Flame', tag: 'Desi Favorite', name: 'Masala', text: 'Chatpata Indian spice blend with roasted cumin, black salt, and a sharp effervescent kick.' },
+  { icon: 'Grape', tag: 'Nostalgic Hit', name: 'Kala Khatta', text: 'Sweet-sour nostalgic berry fusion inspired by iconic jamun flavours and street-style summers.' },
+  { icon: 'Beer', tag: 'Non-Alcoholic', name: 'Fruit Beer', text: 'Crisp creamy malt-style fizz with rich fruity undertones — a guaranteed crowd-pleaser at sangeets.' },
+  { icon: 'Snowflake', tag: 'Modern Twist', name: 'Blueberry', text: 'Cool modern berry twist combining vibrant electric blue colour with crisp sparkling sweetness.' },
+];
+
+export const BANTA_PACKAGES = [
+  {
+    icon: 'CupSoda',
+    name: 'Customized Goli Soda Bottle',
+    text: 'Personalized wedding monogram or corporate brand label on every glass bottle.',
+    prices: [{ when: '', price: '₹60', unit: '/ pc' }],
+    note: '',
+    points: ['Choice of any 6 signature flavors', 'High-quality custom waterproof label', 'Pan-India safe crate dispatch'],
+    button: 'Request Bottle Quote',
+    popular: false,
+  },
+  {
+    icon: 'Martini',
+    name: 'Live Bar Counter + 2 Staff',
+    text: 'Complete luxury setup with chilled service counter and two uniformed bartenders.',
+    prices: [{ when: '', price: '₹8,000', unit: '/ event' }],
+    note: 'Within 80 km of Delhi NCR',
+    points: ['Aesthetic retro-luxury bar counter', '2 dedicated live bar service staff', 'Ice tubs & chilled presentation setup'],
+    button: 'Book Live Bar Now',
+    popular: true,
+  },
+  {
+    icon: 'Users',
+    name: 'Extra Service Staff',
+    text: 'Scale your hospitality seamlessly for grand guest counts and destination weddings.',
+    prices: [
+      { when: 'Within 80 km', price: '₹2,000', unit: '/ staff' },
+      { when: 'Beyond 80 km', price: '₹3,000', unit: '/ staff' },
+    ],
+    note: '',
+    points: ['Well-groomed & trained hospitality team', 'Smooth marble-pop serving experience'],
+    button: 'Add to Package',
+    popular: false,
+  },
+];
+
+export const BANTA_ADDONS = [
+  { icon: 'WandSparkles', name: 'Acrylic / Wooden Drink Stirrers', price: '₹15 / pc', text: 'Laser-cut customized monograms, hashtags, or logos crafted in mirror gold acrylic or eco-friendly wood.', link: '/products/coconut-stirrer' },
+  { icon: 'Box', name: 'Reusable Metal Ice Cubes', price: '₹120 / pc', text: 'Food-grade stainless steel chilling cubes that keep beverages ice-cold without diluting the flavor.', link: '' },
+  { icon: 'Gift', name: 'Engraved VIP Hip Flasks', price: '₹200–₹350 / pc', text: 'Premium matte & metallic hip flasks custom engraved for groomsmen, VVIP hampers, and corporate gifting.', link: '/products/hip-flask' },
+];
+
+export const BANTA_HIGHLIGHTS = [
+  { icon: 'MapPinned', title: 'Pan-India Dispatch', text: 'Trusted across 28+ cities including Amritsar, Goa, Jaipur, Delhi NCR, Udaipur & more.' },
+  { icon: 'Palette', title: 'Custom Label Branding', text: 'Tailored wedding logos, couple hashtags, or corporate branding printed cleanly on every bottle.' },
+  { icon: 'ThermometerSnowflake', title: 'Hygiene & Chilled Service', text: 'Sanitized glass bottles delivered and served crisp, icy, and refreshing from start to finish.' },
+  { icon: 'UserCheck', title: 'Dedicated Live Bar Team', text: 'Uniformed, polite staff trained to deliver fast service and theatrical marble-pop energy.' },
 ];
 
 export const NAV_LINKS = [

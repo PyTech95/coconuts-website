@@ -1,6 +1,6 @@
 import React from 'react';
 import './App.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import ScrollReveal from './components/ScrollReveal';
@@ -24,6 +24,9 @@ import FloatingButtons from './components/FloatingButtons';
 import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
 import Products from './components/Products';
+import ProductDetail from './components/ProductDetail';
+import BantaBro from './components/BantaBro';
+import { BantaBanner } from './components/BantaTeaser';
 import CitiesPage from './components/CitiesPage';
 import CustomizePage from './components/CustomizePage';
 import CityDetail from './components/CityDetail';
@@ -52,6 +55,7 @@ const HomePage = () => {
         <EventTypes />
         <Stats />
         <VideoSection />
+        <BantaBanner />
         <Services />
         <Plans />
         <Cities />
@@ -81,6 +85,9 @@ function App() {
           <Route path="/" element={<LiveArea><HomePage /></LiveArea>} />
           <Route path="/customize" element={<LiveArea><CustomizePage /></LiveArea>} />
           <Route path="/products" element={<LiveArea><Products /></LiveArea>} />
+          <Route path="/products/:slug" element={<LiveArea><ProductDetail /></LiveArea>} />
+          <Route path="/banta-bro" element={<LiveArea><BantaBro /></LiveArea>} />
+          <Route path="/bantabro" element={<Navigate to="/banta-bro" replace />} />
           <Route path="/cities" element={<LiveArea><CitiesPage /></LiveArea>} />
           <Route path="/cities/:city" element={<LiveArea><CityDetail /></LiveArea>} />
           <Route path="/services/:slug" element={<LiveArea><ServiceStory /></LiveArea>} />

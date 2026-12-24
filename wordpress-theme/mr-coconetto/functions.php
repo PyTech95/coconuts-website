@@ -155,11 +155,129 @@ add_action('init', function () {
     exit;
 }, 1);
 
+// ---------------------------------------------------------------------------------------------
+// Title, description and share picture of the page being opened.
+// The pages are drawn by the app in the browser, but WhatsApp, Facebook and search engines read
+// these from the first HTML they get — so the Banta Bro page and every product page get their own.
+// ---------------------------------------------------------------------------------------------
+
+/** The app's own pages, as the theme build wrote them into data/pages.json (see scripts/page-meta.mjs). */
+function mc_app_pages() {
+    static $pages = null;
+    if ($pages === null) {
+        $file = MC_THEME_DIR . '/data/pages.json';
+        $pages = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+        if (!is_array($pages)) { $pages = array(); }
+    }
+    return $pages;
+}
+
+/** "Hip Flask" → "hip-flask" (the same rule the app uses for a product's address). */
+function mc_slugify($s) {
+    return trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower(trim((string) $s))), '-');
+}
+
+/** Address of the page being opened: no site folder, no slash at the end, small letters ("/products/hip-flask"). */
+function mc_request_path() {
+    $path = isset($_SERVER['REQUEST_URI']) ? (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '/';
+    $home = (string) parse_url(home_url('/'), PHP_URL_PATH);
+    if ($home !== '' && $home !== '/' && strpos($path, $home) === 0) { $path = substr($path, strlen($home)); }
+    return strtolower('/' . trim($path, '/'));
+}
+
+/** A picture address from the website content as a full link ('' when it cannot be used). */
+function mc_absolute_url($src) {
+    $src = trim((string) $src);
+    if ($src === '') { return ''; }
+    if (preg_match('#^https?://#i', $src)) { return $src; }
+    if (preg_match('#^/(images|videos)/#', $src)) { return MC_BUILD_URL . $src; }
+    return $src[0] === '/' ? home_url($src) : '';
+}
+
+function mc_page_meta() {
+    static $meta = null;
+    if ($meta !== null) { return $meta; }
+    $meta = array(
+        'title'          => 'Mr. Coconetto | Personalized Coconuts for Weddings, Events & Celebrations',
+        'description'    => 'Mr. Coconetto – Simply Original. Personalized coconuts for weddings, events & celebrations. Customized coconut engraving with names, hashtags & logos. Fresh, A+ grade, pan-India delivery.',
+        'og_title'       => 'Mr. Coconetto – Personalized Coconuts for Weddings & Events',
+        'og_description' => 'Fresh. Personalized. Unforgettable. Customized coconuts for weddings, haldi, mehndi, corporate events & celebrations across India.',
+        'image'          => MC_BUILD_URL . '/images/brand/mr-coconetto-logo.png',
+        'own'            => false, // true on a page that has a title of its own (Banta Bro, products)
+    );
+    $path    = mc_request_path();
+    $pages   = mc_app_pages();
+    $content = mc_get_content();
+    $data    = (array) $content['data'];
+    $swapped = (array) $content['images']; // pictures changed in the editor: original address → new address
+    $short   = function ($text) {
+        $text = trim((string) preg_replace('/\s+/', ' ', wp_strip_all_tags((string) $text)));
+        return function_exists('mb_strimwidth') ? mb_strimwidth($text, 0, 300, '…') : substr($text, 0, 300);
+    };
+    $picture = function ($src) use ($swapped) {
+        $src = (string) $src;
+        if ($src !== '' && isset($swapped[$src]) && is_string($swapped[$src])) { $src = $swapped[$src]; }
+        return mc_absolute_url($src);
+    };
+
+    if ($path === '/banta-bro' || $path === '/bantabro') {
+        $built = isset($pages['banta']) && is_array($pages['banta']) ? $pages['banta'] : array();
+        $saved = isset($data['BANTA']) && is_array($data['BANTA']) ? $data['BANTA'] : array();
+        $name  = !empty($built['title']) ? (string) $built['title'] : 'Banta Bro — Luxury Retro Goli Soda Bar';
+        $about = $short(!empty($saved['about']) && is_string($saved['about']) ? $saved['about'] : (isset($built['description']) ? $built['description'] : ''));
+        $meta['title']    = $name . ' | Mr. Coconetto';
+        $meta['og_title'] = $name . ' | Mr. Coconetto';
+        $meta['own']      = true;
+        if ($about !== '') { $meta['description'] = $about; $meta['og_description'] = $about; }
+        $img = $picture(isset($built['image']) ? $built['image'] : '');
+        if ($img !== '') { $meta['image'] = $img; }
+    } elseif ($path === '/products') {
+        $meta['title']    = 'Products | Mr. Coconetto';
+        $meta['og_title'] = 'Products | Mr. Coconetto';
+        $meta['own']      = true;
+    } elseif (preg_match('#^/products/([a-z0-9-]+)$#', $path, $m)) {
+        $built = isset($pages['products']) && is_array($pages['products']) ? $pages['products'] : array();
+        $list  = isset($data['PRODUCTS']) && is_array($data['PRODUCTS']) ? $data['PRODUCTS'] : $built;
+        $found = null;
+        foreach ($list as $p) {
+            if (is_array($p) && isset($p['name']) && is_string($p['name']) && mc_slugify($p['name']) === $m[1]) { $found = $p; break; }
+        }
+        if (!$found) {
+            foreach ($list as $p) {
+                if (is_array($p) && isset($p['slug'], $p['name']) && is_string($p['name']) && $p['slug'] === $m[1]) { $found = $p; break; }
+            }
+        }
+        if ($found && trim($found['name']) !== '') {
+            // Anything this product does not have saved comes from the built-in product with the same id.
+            $twin = array();
+            foreach ($built as $b) {
+                if (is_array($b) && isset($b['slug'], $found['slug']) && $b['slug'] === $found['slug']) { $twin = $b; break; }
+            }
+            $name = trim($found['name']);
+            $desc = $short(!empty($found['description']) && is_string($found['description']) ? $found['description'] : (isset($twin['description']) ? $twin['description'] : ''));
+            $meta['title']    = $name . ' | Mr. Coconetto';
+            $meta['og_title'] = $name . ' | Mr. Coconetto';
+            $meta['own']      = true;
+            if ($desc !== '') { $meta['description'] = $desc; $meta['og_description'] = $desc; }
+            $img = $picture(!empty($found['image']) && is_string($found['image']) ? $found['image'] : (isset($twin['image']) ? $twin['image'] : ''));
+            if ($img !== '') { $meta['image'] = $img; }
+        }
+    }
+    return $meta;
+}
+
 add_filter('document_title_parts', function ($parts) {
-    $parts['title'] = 'Mr. Coconetto | Personalized Coconuts for Weddings, Events & Celebrations';
+    $meta = mc_page_meta();
+    $parts['title'] = $meta['title'];
     unset($parts['site'], $parts['tagline']);
     return $parts;
 });
+// The Banta Bro and product pages exist only in the app, so an SEO plugin has nothing to go on there:
+// on those pages (and only those) the page's own title is used whatever else filters the title.
+add_filter('pre_get_document_title', function ($title) {
+    $meta = mc_page_meta();
+    return $meta['own'] ? $meta['title'] : $title;
+}, PHP_INT_MAX);
 
 // Tell WordPress' own "View post" buttons where the post really lives.
 add_filter('post_link', function ($url, $post) {

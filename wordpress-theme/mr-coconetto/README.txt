@@ -16,6 +16,11 @@ CHANGE THE WEBSITE
   "Get a Quote" / "Request a Quote" button.
 - "🥥 Customize your coconut" (inside Change sections): the coconut picture and the straw with the name flag.
   Customers can drag and resize their words, pick Script / Classic / Modern lettering and put a name on the flag.
+- "🍾 Banta Bro page" (inside Change sections, 5 parts): the Banta Bro page at /banta-bro — top of the page,
+  flavors, prices & packages, add-ons, highlights, and the switch for the Banta Bro banner on the home page.
+  Its quote form opens WhatsApp and the request is also kept under Enquiries.
+- "🛍️ Products" (inside Change sections): every product has its own page (/products/hip-flask,
+  /products/coconut-stirrer …) with picture, price, more about it, highlight boxes and more pictures.
 - "⏪ Undo / old versions": go back to any of the last 30 saves (or the original website).
 - Blog = normal WordPress Posts. Orders and Enquiries are under the Mr. Coconetto menu.
 - Email alerts for orders / enquiries: set the addresses on "Start here"

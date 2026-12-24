@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Instagram, Facebook, Youtube, MessageCircle } from 'lucide-react';
-import { BRAND, NAV_LINKS, CITIES, SOCIAL, quoteLink } from '../data/mock';
+import { BRAND, NAV_LINKS, CITIES, SOCIAL, PRODUCTS, productSlug, quoteLink } from '../data/mock';
 
 const Footer = () => {
   return (
@@ -92,7 +92,15 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <nav className="mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" aria-label="Products" data-testid="footer-products">
+          <span className="font-display font-bold text-white">Our products</span>
+          {PRODUCTS.map((p) => (
+            <Link key={p.slug || p.name} to={`/products/${productSlug(p)}`} className="text-white/70 hover:text-pink-300 transition-colors">{p.name}</Link>
+          ))}
+          <Link to="/banta-bro" className="text-white/70 hover:text-pink-300 transition-colors">Banta Bro — Goli Soda Bar</Link>
+        </nav>
+
+        <div className="mt-6 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/60">
           <div>© {new Date().getFullYear()} Mr. Coconetto. All Rights Reserved.</div>
           <div className="flex gap-5">
             <a href="#" className="hover:text-pink-300">Privacy Policy</a>

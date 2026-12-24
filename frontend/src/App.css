@@ -125,3 +125,11 @@ body.mc-editing [data-edit-group="hero-slides"]:hover { outline: 3px dashed #22c
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
 }
+
+/* The phone menu scrolls inside the screen when it is longer than the screen. */
+.mc-mobile-menu {
+  max-height: calc(100vh - 5rem);
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

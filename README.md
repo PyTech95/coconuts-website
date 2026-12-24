@@ -43,6 +43,8 @@ Log in at `yourdomain.com/wp-admin`. You land on **Mr. Coconetto → Start here*
 | ✏️ **Edit the website** | Opens the site with an editing bar. Tap any **words** to type new ones, tap any **picture/video** to upload a new one, tap a **button** to change its words *and* where it goes. Press the green **Save**. |
 | 🧩 **Change sections** | Every section as a simple form: add / remove / move slides, services, plans, FAQ, testimonials, cities, menu links, products, Instagram pictures… |
 | 📝 **Get a Quote message** *(in Sections)* | The WhatsApp message that opens from every **Get a Quote** / **Request a Quote** button. The customer fills in the details and sends it. |
+| 🍾 **Banta Bro page** *(in Sections, 5 parts)* | The Banta Bro page (`/banta-bro`): top of the page, flavors, prices & packages, add-ons, highlights — and the switch for the Banta Bro banner on the home page. |
+| 🛍️ **Products** *(in Sections)* | Every product has its own page (`/products/hip-flask`, `/products/coconut-stirrer`, …): picture, price, "more about it", highlight boxes and more pictures. A product added here gets its page and menu entry by itself. |
 | 🥥 **Customize your coconut** *(in Sections)* | Coconut picture, straw picture, straw with name flag on / off. The numbers (where the straw and the words sit) only need changing when you use another coconut picture. |
 | 🖼️ **Change pictures** | Every picture and video of the website on one page, each with *Upload new photo* / *My pictures* / *Original*. |
 | 🎨 **Change colours** | Brand green, pink and light-pink background. |
@@ -88,10 +90,29 @@ Development: `cd frontend && yarn install && yarn start`. To talk to a local Wor
 `REACT_APP_API_URL=http://localhost:8080/wp-json/mc/v1` (editing needs the theme's login, so it is
 easiest to test editing on the WordPress site itself).
 
+### Pages of the website
+
+| Address | Page |
+|---|---|
+| `/` | Home |
+| `/customize` | Customize Your Coconut |
+| `/products` and `/products/<product-name>` | All products, and one page per product (the address is the product name in small letters with dashes; the old address keeps working after a rename) |
+| `/banta-bro` | Banta Bro — Luxury Retro Goli Soda Bar (flavors, prices, add-ons and a quote form that opens WhatsApp and is also kept under *Enquiries*) |
+| `/cities`, `/cities/<city>` | Cities |
+| `/services/<service>` | One story page per service |
+| `/blog`, `/blog/<post>` | Blog |
+
 ## How it works (for developers)
 
 * Every picture is inside the theme — nothing is loaded from Emergent or any other outside host.
-  The coconut and straw of the customizer are drawn by `frontend/art/render.cjs` (run it only to change the drawing).
+  The coconut and straw of the customizer are drawn by `frontend/art/render.cjs`; the Banta Bro bottles and
+  the pictures used for products without a photo by `frontend/art/products.cjs` (run them only to change a drawing).
+* The Banta Bro page and the product pages get their own title, description and share picture in the
+  first HTML (WhatsApp / Facebook previews, search engines): `mc_page_meta()` in `functions.php`, fed by
+  `data/pages.json`, which `build-wp-theme.sh` writes from `mock.js` with `scripts/page-meta.mjs`.
+* A list saved by an older theme version can lack fields added later (a product saved before products
+  had a price). `resolveSection()` in `cms.js` gives such items the new fields — from the built-in item
+  with the same `slug`, otherwise empty — so nothing saved is lost and the editor shows the new fields.
 * All default words and pictures are in `frontend/src/data/mock.js`. Editable sections and their
   child-friendly names are listed in `frontend/src/data/cms.js` (`SECTIONS`). To make a new list
   editable, export it from `mock.js`, add it to `SECTIONS` and to `mc_section_names()` in

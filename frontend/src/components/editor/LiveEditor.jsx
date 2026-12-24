@@ -6,9 +6,13 @@ import { canEdit, errorText } from '../../lib/api';
 import { originalHref, originalSrc, originalText } from '../../lib/overrides';
 import { TextDialog, MediaDialog, SectionDialog, ThemeDialog } from './EditorDialogs';
 import { toast } from '../../hooks/use-toast';
+import { PRODUCTS, productSlug } from '../../data/mock';
 
-const PAGES = [
-  ['/', 'Home page'], ['/customize', 'Customize page'], ['/products', 'Products page'], ['/cities', 'Cities page'], ['/blog', 'Blog page'],
+// Pages offered in the "go to page" list of the editor bar (every product has its own page).
+const pageList = () => [
+  ['/', 'Home page'], ['/customize', 'Customize page'], ['/banta-bro', 'Banta Bro page'], ['/products', 'Products page'],
+  ...PRODUCTS.map((p) => [`/products/${productSlug(p)}`, `${p.name} page`]),
+  ['/cities', 'Cities page'], ['/blog', 'Blog page'],
 ];
 
 const firstText = (el) => {
@@ -150,6 +154,7 @@ const LiveEditor = () => {
   }, [dirty, isAdmin]);
 
   if (!isAdmin || pathname.startsWith('/admin')) return null;
+  const PAGES = pageList();
 
   if (!editing) {
     return (

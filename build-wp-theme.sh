@@ -23,6 +23,10 @@ cp -r "$ROOT/wordpress-theme/$THEME_SLUG" "$STAGE/$THEME_SLUG"
 rm -rf "$STAGE/$THEME_SLUG/build"
 cp -r "$ROOT/frontend/build" "$STAGE/$THEME_SLUG/build"
 rm -rf "$STAGE/$THEME_SLUG/build/downloads"
+# Title, description and share picture of the Banta Bro and product pages (WhatsApp previews, Google).
+if ! node "$ROOT/scripts/page-meta.mjs" "$ROOT/frontend/src/data/mock.js" "$STAGE/$THEME_SLUG/data/pages.json"; then
+  echo "⚠ data/pages.json was not written — those pages keep the general title in link previews."
+fi
 if [ -n "${THEME_VERSION:-}" ]; then
   sed -i.bak "s/^Version: .*/Version: $THEME_VERSION/" "$STAGE/$THEME_SLUG/style.css" && rm -f "$STAGE/$THEME_SLUG/style.css.bak"
 fi

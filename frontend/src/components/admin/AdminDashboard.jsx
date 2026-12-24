@@ -40,7 +40,7 @@ const AdminDashboard = () => {
       </button>
 
       <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <Tile emoji="🧩" title="Change sections" text="Services, plans, FAQ, slides, cities… add, remove or move items." to="/admin/sections" testid="admin-tile-sections" />
+        <Tile emoji="🧩" title="Change sections" text="Services, plans, products, Banta Bro, FAQ, slides… add, remove or move items." to="/admin/sections" testid="admin-tile-sections" />
         <Tile emoji="🖼️" title="Change pictures" text="Every picture and video on the website in one place." to="/admin/pictures" testid="admin-tile-pictures" />
         <Tile emoji="🎨" title="Change colours" text="The green, pink and background colours." to="/admin/colours" testid="admin-tile-colours" />
         <Tile emoji="📝" title="Write a blog post" text="Opens the WordPress writer for a new article." href={CONFIG.newPostUrl || '/wp-admin/post-new.php'} testid="admin-tile-new-post" />
